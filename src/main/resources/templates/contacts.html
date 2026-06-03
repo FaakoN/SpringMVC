@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <title>Контакты</title>
+</head>
+<body>
+<h1>Контакты</h1>
+
+<table>
+    <tr th:each="contact : ${contacts}">
+        <td th:text="${contact.id}">Id</td>
+        <td th:text="${contact.lastName}">Фамилия</td>
+        <td th:text="${contact.firstName}">Имя</td>
+        <td th:text="${contact.phone}">Номер телефона</td>
+        <td th:text="${contact.email}">почта</td>
+        <td>
+            <a th:href="@{/contacts/edit/{id}(id=${contact.id})}">edit</a>
+            <a th:href="@{/contacts/delete/{id}(id=${contact.id})}">delete</a>
+
+        </td>
+    </tr>
+</table>
+<a href="/contacts/add">Add contact</a>
+</body>
+</html>
